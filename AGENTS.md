@@ -27,4 +27,5 @@ Este arquivo orienta agentes de IA ao trabalhar neste repositório.
 
 - Conteúdo, textos da interface e nomes de variáveis em português.
 - Antes de concluir uma alteração, rode `npm run lint` e `npm run format:check`; ambos devem passar sem erros.
-- A configuração do ESLint fica em `eslint.config.mjs`; a do Prettier em `.prettierrc` e `.prettierignore`.
+- Um hook de pre-commit (Husky + lint-staged) roda `eslint --fix` e `prettier --write` nos arquivos staged e bloqueia o commit em caso de erro ou aviso de lint. Não use `--no-verify` para contorná-lo.
+- A configuração do ESLint fica em `eslint.config.mjs`; a do Prettier em `.prettierrc` e `.prettierignore`; a do lint-staged em `.lintstagedrc.json`; o hook em `.husky/pre-commit`.
