@@ -1,0 +1,7 @@
+# Arquivos gerados
+package-lock.json
+skills-lock.json
+
+# Skills de agentes de IA (conteúdo de terceiros)
+.agents
+.claude

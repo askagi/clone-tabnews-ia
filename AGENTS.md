@@ -11,13 +11,20 @@ Este arquivo orienta agentes de IA ao trabalhar neste repositório.
 - Next.js 16 (App Router)
 - React 19
 - JavaScript (sem TypeScript)
+- ESLint 9 (flat config, `eslint-config-next/core-web-vitals`)
+- Prettier (estilo padrão, integrado ao ESLint via `eslint-config-prettier`)
 
 ## Comandos
 
 - `npm run dev` — servidor de desenvolvimento
 - `npm run build` — build de produção
 - `npm start` — inicia o build de produção
+- `npm run lint` — roda o ESLint (no Next.js 16 não existe mais `next lint`)
+- `npm run format` — formata os arquivos com o Prettier
+- `npm run format:check` — verifica a formatação sem alterar arquivos
 
 ## Convenções
 
 - Conteúdo, textos da interface e nomes de variáveis em português.
+- Antes de concluir uma alteração, rode `npm run lint` e `npm run format:check`; ambos devem passar sem erros.
+- A configuração do ESLint fica em `eslint.config.mjs`; a do Prettier em `.prettierrc` e `.prettierignore`.
