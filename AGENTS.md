@@ -23,6 +23,9 @@ Este arquivo orienta agentes de IA ao trabalhar neste repositório.
 - `npm run lint` — roda o ESLint (no Next.js 16 não existe mais `next lint`)
 - `npm run format` — formata os arquivos com o Prettier
 - `npm run format:check` — verifica a formatação sem alterar arquivos
+- `npm run services:up` — sobe o banco local (PostgreSQL 19.0 no Docker, via `infra/compose.yaml`, com variáveis em `.env.development`)
+- `npm run services:stop` — para o container do banco (mantém os dados)
+- `npm run services:down` — remove o container do banco (o volume `dados-postgres` com os dados é mantido)
 - `npm test` — faz o build de produção, sobe o servidor (`next start` na porta 3100, ou `PORTA_TESTES`), roda os testes do Vitest em `tests/` e desliga o servidor no fim
 
 ## Convenções
