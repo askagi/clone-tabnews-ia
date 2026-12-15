@@ -13,6 +13,7 @@ Este arquivo orienta agentes de IA ao trabalhar neste repositório.
 - JavaScript (sem TypeScript)
 - ESLint 9 (flat config, `eslint-config-next/core-web-vitals`)
 - Prettier (estilo padrão, integrado ao ESLint via `eslint-config-prettier`)
+- Vitest (testes de integração)
 
 ## Comandos
 
@@ -22,6 +23,7 @@ Este arquivo orienta agentes de IA ao trabalhar neste repositório.
 - `npm run lint` — roda o ESLint (no Next.js 16 não existe mais `next lint`)
 - `npm run format` — formata os arquivos com o Prettier
 - `npm run format:check` — verifica a formatação sem alterar arquivos
+- `npm test` — faz o build de produção, sobe o servidor (`next start` na porta 3100, ou `PORTA_TESTES`), roda os testes do Vitest em `tests/` e desliga o servidor no fim
 
 ## Convenções
 
@@ -29,4 +31,5 @@ Este arquivo orienta agentes de IA ao trabalhar neste repositório.
 - Antes de concluir uma alteração, rode `npm run lint` e `npm run format:check`; ambos devem passar sem erros.
 - Um hook de pre-commit (Husky + lint-staged) roda `eslint --fix` e `prettier --write` nos arquivos staged e bloqueia o commit em caso de erro ou aviso de lint. Não use `--no-verify` para contorná-lo.
 - Em todo pull request, o workflow `.github/workflows/linting.yml` (GitHub Actions) roda o ESLint (com `--max-warnings=0`) e o `prettier --check`; ambos precisam passar.
+- Em todo pull request, o workflow `.github/workflows/testes.yml` roda o `npm test` (build + testes do Vitest); ele precisa passar.
 - A configuração do ESLint fica em `eslint.config.mjs`; a do Prettier em `.prettierrc` e `.prettierignore`; a do lint-staged em `.lintstagedrc.json`; o hook em `.husky/pre-commit`.
