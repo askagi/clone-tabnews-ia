@@ -1,4 +1,9 @@
 import { spawn } from "node:child_process";
+import database from "../infra/database.js";
+
+// O `next start` só lê `.env.production`; carregamos as credenciais do banco
+// local aqui para que o servidor de testes (que herda este ambiente) as use.
+process.loadEnvFile(".env.development");
 
 const PORTA = process.env.PORTA_TESTES ?? "3100";
 const URL_BASE = `http://localhost:${PORTA}`;
@@ -26,6 +31,26 @@ async function aguardarServidor(servidor) {
   throw new Error(`O servidor não respondeu em ${TEMPO_LIMITE_MS} ms.`);
 }
 
+async function aguardarBancoDeDados() {
+  const limite = Date.now() + TEMPO_LIMITE_MS;
+  let ultimoErro;
+
+  while (Date.now() < limite) {
+    try {
+      await database.query("SELECT 1;");
+      return;
+    } catch (erro) {
+      ultimoErro = erro;
+      await new Promise((resolver) => setTimeout(resolver, INTERVALO_MS));
+    }
+  }
+
+  throw new Error(
+    `O banco de dados não respondeu em ${TEMPO_LIMITE_MS} ms. Ele está de pé? (npm run services:up)`,
+    { cause: ultimoErro },
+  );
+}
+
 function desligarServidor(servidor) {
   if (servidor.exitCode !== null) return Promise.resolve();
 
@@ -37,6 +62,8 @@ function desligarServidor(servidor) {
 }
 
 export default async function iniciarServidor({ provide }) {
+  await aguardarBancoDeDados();
+
   const servidor = spawn("node_modules/.bin/next", ["start", "-p", PORTA], {
     detached: true,
     stdio: "ignore",
