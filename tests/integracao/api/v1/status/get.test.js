@@ -18,10 +18,3 @@ describe("GET /api/v1/status", () => {
     expect(bancoDeDados.conexoes_abertas).toBe(1);
   });
 });
-
-// ERRO PROPOSITAL: teste sem expect, para validar o lint no CI.
-describe("GET /api/v1/status (sem asserção)", () => {
-  test("apenas faz a requisição", async () => {
-    await fetch(`${urlBase}/api/v1/status`);
-  });
-});
