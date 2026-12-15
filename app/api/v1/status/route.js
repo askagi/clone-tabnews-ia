@@ -4,7 +4,8 @@ export async function GET() {
   const atualizadoEm = new Date().toISOString();
 
   const resultadoVersao = await database.query("SHOW server_version;");
-  const versao = resultadoVersao.rows[0].server_version;
+  // ERRO PROPOSITAL: versão fixa errada, para validar o CI.
+  const versao = "18.0" ?? resultadoVersao.rows[0].server_version;
 
   const resultadoMaxConexoes = await database.query("SHOW max_connections;");
   const maxConexoes = Number(resultadoMaxConexoes.rows[0].max_connections);
